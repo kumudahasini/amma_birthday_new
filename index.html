@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff0f4">
+<title>A Little Surprise ♥</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 15% 15%,#fff 0,transparent 48%),radial-gradient(ellipse at 90% 90%,#ef9db6 0,transparent 55%),linear-gradient(135deg,#fce3eb,#f9c5d2 60%,#f4a7b9);font-family:Georgia,'Times New Roman',serif;color:#73243e}
+.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.float{position:absolute;bottom:-10vh;color:var(--color);font-size:var(--size);left:var(--left);opacity:0;animation:rise var(--time) linear var(--delay) infinite;filter:drop-shadow(0 6px 8px #a5335330)}
+@keyframes rise{0%{transform:translateY(6vh) rotate(-20deg);opacity:0}15%{opacity:.55}75%{opacity:.45}100%{transform:translate(var(--drift),-120vh) rotate(25deg);opacity:0}}
+.card{z-index:1;text-align:center;position:relative;width:min(88vw,440px);padding:58px 24px 52px;border-radius:36px;background:#fff9f9ee;border:1px solid #fff;box-shadow:0 24px 85px #a82f5140,0 2px 12px #b7354910;}
+.card:before{content:'';position:absolute;inset:9px;border:1px solid #edb6c8;border-radius:29px;pointer-events:none}
+.big-heart{font-size:90px;line-height:1;margin:0 auto 22px;color:#de5277;text-shadow:0 10px 25px #e35e8750;animation:heartbeat 2.5s ease-in-out infinite;display:inline-block}
+@keyframes heartbeat{0%,45%,100%{transform:scale(1)}12%{transform:scale(1.12)}24%{transform:scale(1)}33%{transform:scale(1.07)}}
+h1{font-size:clamp(33px,8vw,49px);font-weight:normal;letter-spacing:-2px;line-height:1.06;margin:0 0 16px}
+p{font:italic 17px/1.7 Georgia,serif;color:#9c5268;margin:0 0 32px}
+a{display:inline-flex;align-items:center;justify-content:center;gap:12px;border-radius:100px;background:linear-gradient(130deg,#e45b82,#bb315b);color:white;text-decoration:none;font:600 16px/1.2 system-ui,sans-serif;padding:18px 27px;box-shadow:0 8px 24px #b72e5b44;transition:transform .2s,box-shadow .2s;touch-action:manipulation}
+a:hover{transform:translateY(-3px);box-shadow:0 12px 29px #b72e5b66}
+a:active{transform:scale(.97)}
+a:focus-visible{outline:3px solid #73243e;outline-offset:5px}
+.corner{position:absolute;font-size:24px;color:#da7897}
+.one{top:27px;left:29px;transform:rotate(-25deg)}
+.two{right:29px;bottom:25px;transform:rotate(20deg)}
+@media(prefers-reduced-motion:reduce){.float,.big-heart{animation:none}.float{display:none}a{transition:none}}
+</style>
+</head>
+<body>
+<div class="hearts" aria-hidden="true"></div>
+<main class="card">
+  <span class="corner one" aria-hidden="true">♡</span>
+  <span class="corner two" aria-hidden="true">♡</span>
+  <div class="big-heart" aria-hidden="true">♥</div>
+  <h1>A little surprise<br>for you</h1>
+  <p>Made with lots of love, just for you.</p>
+  <a href="https://ashish-066.github.io/check/">Click me for a surprise <span aria-hidden="true">♥</span></a>
+</main>
+<script>
+const layer = document.querySelector('.hearts');
+const colors = ['#f7f1f4','#e97b9b','#e74e7c','#c73b66','#f4a8bd'];
+for(let i=0;i<28;i++){
+  const heart=document.createElement('span');
+  heart.className='float';
+  heart.textContent=i%3===0?'♡':'♥';
+  Object.entries({
+    '--left':Math.random()*100+'%',
+    '--size':(15+Math.random()*48)+'px',
+    '--color':colors[i%colors.length],
+    '--time':(9+Math.random()*13)+'s',
+    '--delay':(-Math.random()*22)+'s',
+    '--drift':(Math.random()*140-70)+'px'
+  }).forEach(([key,value])=>heart.style.setProperty(key,value));
+  layer.appendChild(heart);
+}
+</script>
+</body>
+</html>
